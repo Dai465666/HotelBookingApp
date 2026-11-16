@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background_light">
+
+    <!-- Header thông tin người dùng & vai trò -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/primary"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/tvXinChao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Xin chào, Nguyễn Văn Khách"
+            android:textColor="@color/surface_white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvVaiTroHienThi"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Vai trò: Khách hàng"
+            android:textColor="@color/primary_light"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- NHÓM CHỨC NĂNG KHÁCH HÀNG -->
+            <LinearLayout
+                android:id="@+id/layoutMenuKhachHang"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="DỊCH VỤ ĐẶT PHÒNG KHÁCH HÀNG"
+                    android:textColor="@color/primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTimKiemPhong"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="1. Tìm kiếm phòng trống"
+                    android:gravity="start|center_vertical"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDanhSachPhong"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="10dp"
+                    android:text="2. Xem danh sách toàn bộ phòng"
+                    android:gravity="start|center_vertical"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDonDatPhongCuaToi"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="10dp"
+                    android:text="3. Đơn đặt phòng của tôi (Dịch vụ / Thanh toán / Đánh giá)"
+                    android:gravity="start|center_vertical"
+                    app:cornerRadius="12dp" />
+            </LinearLayout>
+
+            <!-- NHÓM CHỨC NĂNG NHÂN VIÊN & QUẢN TRỊ -->
+            <LinearLayout
+                android:id="@+id/layoutMenuNghiepVu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="NGHIỆP VỤ LỄ TÂN &amp; ĐƠN ĐẶT PHÒNG"
+                    android:textColor="@color/primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnQuanLyDonDatPhong"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="Quản lý Đơn đặt phòng (Duyệt / Check-in / Check-out)"
+                    android:gravity="start|center_vertical"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnQuanLyDichVuDon"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="10dp"
+                    android:text="Quản lý &amp; Đặt dịch vụ khách sạn"
+                    android:gravity="start|center_vertical"
+                    app:cornerRadius="12dp" />
+            </LinearLayout>
+
+            <!-- NHÓM CHỨC NĂNG QUẢN TRỊ VIÊN (ADMIN) -->
+            <LinearLayout
+                android:id="@+id/layoutMenuQuanTri"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="QUẢN TRỊ HỆ THỐNG (ADMIN)"
+                    android:textColor="@color/primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnQuanLyDanhMuc"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:text="Quản lý Danh mục loại phòng"
+                    android:gravity="start|center_vertical"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnQuanLyPhong"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Quản lý Phòng khách sạn"
+                    android:gravity="start|center_vertical"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnQuanLyKhachHangNhanVien"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="8dp"
+                    android:text="Quản lý Khách hàng &amp; Nhân viên"
+                    android:gravity="start|center_vertical"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnThongKeDoanhThu"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="8dp"
+                    android:backgroundTint="@color/accent"
+                    android:text="Báo cáo &amp; Thống kê doanh thu"
+                    android:gravity="start|center_vertical"
+                    app:cornerRadius="12dp" />
+            </LinearLayout>
+
+            <!-- TÀI KHOẢN CÁ NHÂN & ĐĂNG XUẤT -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
+                android:text="TÀI KHOẢN CÁ NHÂN"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnThongTinCaNhan"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="Thông tin cá nhân &amp; Đổi mật khẩu"
+                app:cornerRadius="12dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDangXuat"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="8dp"
+                android:text="Đăng xuất tài khoản"
+                android:textColor="@color/status_danger" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
+

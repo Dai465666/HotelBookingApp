@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_hotel_logo"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_hotel_logo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.HotelBookingApp">
+
+        <!-- 1. LoginActivity (Màn hình khởi chạy chính) -->
+        <activity
+            android:name=".activities.LoginActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 2. RegisterActivity -->
+        <activity
+            android:name=".activities.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 3. HomeActivity -->
+        <activity
+            android:name=".activities.HomeActivity"
+            android:exported="false" />
+
+        <!-- 4. SearchRoomActivity -->
+        <activity
+            android:name=".activities.SearchRoomActivity"
+            android:exported="false" />
+
+        <!-- 5. RoomListActivity -->
+        <activity
+            android:name=".activities.RoomListActivity"
+            android:exported="false" />
+
+        <!-- 6. MyBookingsActivity -->
+        <activity
+            android:name=".activities.MyBookingsActivity"
+            android:exported="false" />
+
+        <!-- 7. ProfileActivity -->
+        <activity
+            android:name=".activities.ProfileActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 8. CategoryManagerActivity -->
+        <activity
+            android:name=".activities.CategoryManagerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 9. RoomManagerActivity -->
+        <activity
+            android:name=".activities.RoomManagerActivity"
+            android:exported="false" />
+
+        <!-- 10. BookingManagerActivity -->
+        <activity
+            android:name=".activities.BookingManagerActivity"
+            android:exported="false" />
+
+        <!-- 11. CustomerManagerActivity -->
+        <activity
+            android:name=".activities.CustomerManagerActivity"
+            android:exported="false" />
+
+        <!-- 12. PaymentActivity -->
+        <activity
+            android:name=".activities.PaymentActivity"
+            android:exported="false" />
+
+        <!-- 13. ServiceBookingActivity -->
+        <activity
+            android:name=".activities.ServiceBookingActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 14. ReviewRoomActivity -->
+        <activity
+            android:name=".activities.ReviewRoomActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 15. StatisticsActivity -->
+        <activity
+            android:name=".activities.StatisticsActivity"
+            android:exported="false" />
+
+    </application>
+
+</manifest>
+
