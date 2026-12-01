@@ -6,6 +6,7 @@
     android:orientation="vertical"
     android:background="@color/background_light">
 
+    <!-- Header Tiêu đề -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -25,12 +26,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Thống kê doanh thu theo tháng/năm, trạng thái đơn và Top phòng"
+            android:text="Thống kê doanh thu theo khoảng ngày, loại phòng, tháng/năm"
             android:textColor="@color/primary_light"
             android:textSize="13sp" />
     </LinearLayout>
 
-    <!-- Bộ lọc Tháng / Năm -->
+    <!-- Khối Bộ lọc Nâng cao (Ngày, Loại phòng, Tháng/Năm) -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -42,30 +43,117 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="12dp"
-            android:gravity="center_vertical">
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- Hàng 1: Lọc theo khoảng ngày (Từ 1 ngày tới 1 ngày) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:hint="Từ ngày"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtTuNgayThongKe"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:textSize="13sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:hint="Đến ngày"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtDenNgayThongKe"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:focusable="false"
+                        android:clickable="true"
+                        android:textSize="13sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <!-- Hàng 2: Lọc theo Loại phòng -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Lọc theo loại phòng:"
+                android:textColor="@color/text_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <Spinner
-                android:id="@+id/spnThangThongKe"
-                android:layout_width="0dp"
+                android:id="@+id/spnLoaiPhongThongKe"
+                android:layout_width="match_parent"
                 android:layout_height="44dp"
-                android:layout_weight="1" />
+                android:layout_marginTop="2dp" />
 
-            <Spinner
-                android:id="@+id/spnNamThongKe"
-                android:layout_width="0dp"
-                android:layout_height="44dp"
-                android:layout_weight="1"
-                android:layout_marginStart="8dp" />
+            <!-- Hàng 3: Lọc theo Tháng / Năm (Nếu không lọc theo ngày cụ thể) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnLocThongKe"
-                android:layout_width="wrap_content"
-                android:layout_height="44dp"
-                android:layout_marginStart="8dp"
-                android:text="Lọc"
-                app:cornerRadius="8dp" />
+                <Spinner
+                    android:id="@+id/spnThangThongKe"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp" />
+
+                <Spinner
+                    android:id="@+id/spnNamThongKe"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp" />
+            </LinearLayout>
+
+            <!-- Hàng 4: Nút Áp dụng lọc & Nút Đặt lại -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLocThongKe"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:text="ÁP DỤNG LỌC"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    app:cornerRadius="8dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnXoaLocThongKe"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="8dp"
+                    android:text="Đặt lại"
+                    android:textSize="13sp"
+                    app:cornerRadius="8dp" />
+            </LinearLayout>
+
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
@@ -98,7 +186,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Số đơn thành công (Xác nhận / Đang ở / Đã trả): 0 đơn"
+                android:text="Số đơn thành công: 0 đơn"
                 android:textColor="@color/status_success"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -138,4 +226,3 @@
         android:layout_height="48dp"
         android:text="Quay lại Trang chủ" />
 </LinearLayout>
-

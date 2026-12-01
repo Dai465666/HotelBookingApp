@@ -46,16 +46,18 @@ public class ThongKeDao {
     }
 
     /**
-     * Tính tổng doanh thu theo Tháng/Năm (thang = 0 là cả năm, nam = 0 là toàn thời gian).
-     * Tính trên các đơn đã thanh toán hoặc đã trả phòng.
+     * Tính tổng doanh thu linh hoạt theo khoảng ngày (Từ ngày - Đến ngày), loại phòng (maDM), và tháng/năm.
      */
-    public double tinhTongDoanhThuTheoThangNam(int thang, int nam) {
+    public double tinhTongDoanhThuNangCao(String tuNgay, String denNgay, int maDM, int thang, int nam) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        String dieuKienThoiGian = taoDieuKienThangNam("d.NgayNhan", thang, nam);
+        String dieuKien = taoDieuKienLoc("d", "p", tuNgay, denNgay, maDM, thang, nam);
+
         String sql = "SELECT SUM(d.TongTien) FROM " + DatabaseHelper.TABLE_DON_DAT_PHONG + " d " +
+                "INNER JOIN " + DatabaseHelper.TABLE_PHONG + " p ON d.MaPhong = p.MaPhong " +
                 "LEFT JOIN " + DatabaseHelper.TABLE_THANH_TOAN + " tt ON d.MaDon = tt.MaDon " +
                 "WHERE (d.TrangThai = 'Đã trả phòng' OR tt.TrangThai = 'Đã thanh toán') " +
-                dieuKienThoiGian;
+                dieuKien;
+
         try (Cursor cursor = db.rawQuery(sql, null)) {
             if (cursor.moveToFirst() && !cursor.isNull(0)) {
                 return cursor.getDouble(0);
@@ -64,15 +66,18 @@ public class ThongKeDao {
         return 0;
     }
 
-    public int demSoDonTheoTrangThai(String trangThai) {
-        return demSoDonTheoTrangThai(trangThai, 0, 0);
+    public double tinhTongDoanhThuTheoThangNam(int thang, int nam) {
+        return tinhTongDoanhThuNangCao(null, null, 0, thang, nam);
     }
 
-    public int demSoDonTheoTrangThai(String trangThai, int thang, int nam) {
+    public int demSoDonTheoTrangThaiNangCao(String trangThai, String tuNgay, String denNgay, int maDM, int thang, int nam) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        String dieuKienThoiGian = taoDieuKienThangNam("NgayNhan", thang, nam);
-        String sql = "SELECT COUNT(*) FROM " + DatabaseHelper.TABLE_DON_DAT_PHONG +
-                " WHERE TrangThai = ? " + dieuKienThoiGian;
+        String dieuKien = taoDieuKienLoc("d", "p", tuNgay, denNgay, maDM, thang, nam);
+
+        String sql = "SELECT COUNT(d.MaDon) FROM " + DatabaseHelper.TABLE_DON_DAT_PHONG + " d " +
+                "INNER JOIN " + DatabaseHelper.TABLE_PHONG + " p ON d.MaPhong = p.MaPhong " +
+                "WHERE d.TrangThai = ? " + dieuKien;
+
         try (Cursor cursor = db.rawQuery(sql, new String[]{trangThai})) {
             if (cursor.moveToFirst()) {
                 return cursor.getInt(0);
@@ -81,11 +86,22 @@ public class ThongKeDao {
         return 0;
     }
 
-    public int demTongDonThanhCong(int thang, int nam) {
+    public int demSoDonTheoTrangThai(String trangThai) {
+        return demSoDonTheoTrangThaiNangCao(trangThai, null, null, 0, 0, 0);
+    }
+
+    public int demSoDonTheoTrangThai(String trangThai, int thang, int nam) {
+        return demSoDonTheoTrangThaiNangCao(trangThai, null, null, 0, thang, nam);
+    }
+
+    public int demTongDonThanhCongNangCao(String tuNgay, String denNgay, int maDM, int thang, int nam) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        String dieuKienThoiGian = taoDieuKienThangNam("NgayNhan", thang, nam);
-        String sql = "SELECT COUNT(*) FROM " + DatabaseHelper.TABLE_DON_DAT_PHONG +
-                " WHERE TrangThai IN ('Đã xác nhận', 'Đã nhận phòng', 'Đã trả phòng') " + dieuKienThoiGian;
+        String dieuKien = taoDieuKienLoc("d", "p", tuNgay, denNgay, maDM, thang, nam);
+
+        String sql = "SELECT COUNT(d.MaDon) FROM " + DatabaseHelper.TABLE_DON_DAT_PHONG + " d " +
+                "INNER JOIN " + DatabaseHelper.TABLE_PHONG + " p ON d.MaPhong = p.MaPhong " +
+                "WHERE d.TrangThai IN ('Đã xác nhận', 'Đã nhận phòng', 'Đã trả phòng') " + dieuKien;
+
         try (Cursor cursor = db.rawQuery(sql, null)) {
             if (cursor.moveToFirst()) {
                 return cursor.getInt(0);
@@ -94,20 +110,20 @@ public class ThongKeDao {
         return 0;
     }
 
-    public List<TopPhongThongKe> layTopLoaiPhongDatNhieuNhat() {
-        return layTopLoaiPhongDatNhieuNhat(0, 0);
+    public int demTongDonThanhCong(int thang, int nam) {
+        return demTongDonThanhCongNangCao(null, null, 0, thang, nam);
     }
 
-    public List<TopPhongThongKe> layTopLoaiPhongDatNhieuNhat(int thang, int nam) {
+    public List<TopPhongThongKe> layTopLoaiPhongDatNhieuNhatNangCao(String tuNgay, String denNgay, int maDM, int thang, int nam) {
         List<TopPhongThongKe> danhSach = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        String dieuKienThoiGian = taoDieuKienThangNam("d.NgayNhan", thang, nam);
+        String dieuKien = taoDieuKienLoc("d", "p", tuNgay, denNgay, maDM, thang, nam);
 
         String sql = "SELECT p.SoPhong, dm.TenDM, COUNT(d.MaDon) AS SoLuotDat, SUM(d.TongTien) AS DoanhThu " +
                 "FROM " + DatabaseHelper.TABLE_DON_DAT_PHONG + " d " +
                 "INNER JOIN " + DatabaseHelper.TABLE_PHONG + " p ON d.MaPhong = p.MaPhong " +
                 "LEFT JOIN " + DatabaseHelper.TABLE_DANH_MUC + " dm ON p.MaDM = dm.MaDM " +
-                "WHERE d.TrangThai != 'Đã hủy' " + dieuKienThoiGian +
+                "WHERE d.TrangThai != 'Đã hủy' " + dieuKien +
                 "GROUP BY p.MaPhong, dm.TenDM " +
                 "ORDER BY SoLuotDat DESC, DoanhThu DESC";
 
@@ -123,17 +139,49 @@ public class ThongKeDao {
         return danhSach;
     }
 
-    private String taoDieuKienThangNam(String tenCotNgay, int thang, int nam) {
-        if (nam <= 0) {
-            return "";
-        }
-        if (thang > 0 && thang <= 12) {
-            String chuoiThangNam = String.format(Locale.getDefault(), "%04d-%02d%%", nam, thang);
-            return " AND " + tenCotNgay + " LIKE '" + chuoiThangNam + "' ";
+    public List<TopPhongThongKe> layTopLoaiPhongDatNhieuNhat() {
+        return layTopLoaiPhongDatNhieuNhatNangCao(null, null, 0, 0, 0);
+    }
+
+    public List<TopPhongThongKe> layTopLoaiPhongDatNhieuNhat(int thang, int nam) {
+        return layTopLoaiPhongDatNhieuNhatNangCao(null, null, 0, thang, nam);
+    }
+
+    /**
+     * Tạo điều kiện lọc SQL linh hoạt:
+     * 1. Nếu có nhập Từ ngày / Đến ngày: Lọc theo khoảng ngày (BETWEEN / >= / <=).
+     * 2. Nếu không nhập khoảng ngày: Lọc theo Tháng/Năm.
+     * 3. Nếu có chọn Loại phòng (maDM > 0): Lọc thêm theo MaDM.
+     */
+    private String taoDieuKienLoc(String tenBangDon, String tenBangPhong, String tuNgay, String denNgay, int maDM, int thang, int nam) {
+        StringBuilder sb = new StringBuilder();
+
+        boolean coTuNgay = (tuNgay != null && !tuNgay.trim().isEmpty());
+        boolean coDenNgay = (denNgay != null && !denNgay.trim().isEmpty());
+
+        if (coTuNgay && coDenNgay) {
+            sb.append(" AND ").append(tenBangDon).append(".NgayNhan >= '").append(tuNgay.trim()).append("' ");
+            sb.append(" AND ").append(tenBangDon).append(".NgayNhan <= '").append(denNgay.trim()).append("' ");
+        } else if (coTuNgay) {
+            sb.append(" AND ").append(tenBangDon).append(".NgayNhan >= '").append(tuNgay.trim()).append("' ");
+        } else if (coDenNgay) {
+            sb.append(" AND ").append(tenBangDon).append(".NgayNhan <= '").append(denNgay.trim()).append("' ");
         } else {
-            String chuoiNam = String.format(Locale.getDefault(), "%04d-%%", nam);
-            return " AND " + tenCotNgay + " LIKE '" + chuoiNam + "' ";
+            if (nam > 0) {
+                if (thang > 0 && thang <= 12) {
+                    String chuoiThangNam = String.format(Locale.getDefault(), "%04d-%02d%%", nam, thang);
+                    sb.append(" AND ").append(tenBangDon).append(".NgayNhan LIKE '").append(chuoiThangNam).append("' ");
+                } else {
+                    String chuoiNam = String.format(Locale.getDefault(), "%04d-%%", nam);
+                    sb.append(" AND ").append(tenBangDon).append(".NgayNhan LIKE '").append(chuoiNam).append("' ");
+                }
+            }
         }
+
+        if (maDM > 0 && tenBangPhong != null) {
+            sb.append(" AND ").append(tenBangPhong).append(".MaDM = ").append(maDM).append(" ");
+        }
+
+        return sb.toString();
     }
 }
-

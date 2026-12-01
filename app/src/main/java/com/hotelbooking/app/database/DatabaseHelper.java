@@ -46,7 +46,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        // 1. Bảng NguoiDung
+
         String taoBangNguoiDung = "CREATE TABLE " + TABLE_NGUOI_DUNG + " (" +
                 "MaND INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "TenDangNhap TEXT UNIQUE NOT NULL, " +
@@ -57,14 +57,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "VaiTro TEXT NOT NULL CHECK(VaiTro IN ('KhachHang', 'NhanVien', 'QuanTri'))" +
                 ");";
 
-        // 2. Bảng DanhMuc
         String taoBangDanhMuc = "CREATE TABLE " + TABLE_DANH_MUC + " (" +
                 "MaDM INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "TenDM TEXT NOT NULL, " +
                 "MoTa TEXT" +
                 ");";
 
-        // 3. Bảng Phong
         String taoBangPhong = "CREATE TABLE " + TABLE_PHONG + " (" +
                 "MaPhong INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "SoPhong TEXT UNIQUE NOT NULL, " +
@@ -77,7 +75,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "FOREIGN KEY(MaDM) REFERENCES " + TABLE_DANH_MUC + "(MaDM) ON DELETE RESTRICT" +
                 ");";
 
-        // 4. Bảng DonDatPhong
         String taoBangDonDatPhong = "CREATE TABLE " + TABLE_DON_DAT_PHONG + " (" +
                 "MaDon INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "MaND INTEGER NOT NULL, " +
@@ -92,7 +89,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "FOREIGN KEY(MaPhong) REFERENCES " + TABLE_PHONG + "(MaPhong) ON DELETE RESTRICT" +
                 ");";
 
-        // 5. Bảng ThanhToan
         String taoBangThanhToan = "CREATE TABLE " + TABLE_THANH_TOAN + " (" +
                 "MaTT INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "MaDon INTEGER NOT NULL, " +
@@ -103,7 +99,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "FOREIGN KEY(MaDon) REFERENCES " + TABLE_DON_DAT_PHONG + "(MaDon) ON DELETE CASCADE" +
                 ");";
 
-        // 6. Bảng DichVu
         String taoBangDichVu = "CREATE TABLE " + TABLE_DICH_VU + " (" +
                 "MaDV INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "TenDV TEXT NOT NULL, " +
@@ -112,7 +107,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "MoTa TEXT" +
                 ");";
 
-        // 7. Bảng SuDungDichVu
+
         String taoBangSuDungDichVu = "CREATE TABLE " + TABLE_SU_DUNG_DICH_VU + " (" +
                 "MaSD INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "MaDon INTEGER NOT NULL, " +
@@ -124,7 +119,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "FOREIGN KEY(MaDV) REFERENCES " + TABLE_DICH_VU + "(MaDV) ON DELETE RESTRICT" +
                 ");";
 
-        // 8. Bảng DanhGia
+
         String taoBangDanhGia = "CREATE TABLE " + TABLE_DANH_GIA + " (" +
                 "MaDG INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "MaDon INTEGER UNIQUE NOT NULL, " +
@@ -164,7 +159,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     private void khoiTaoDuLieuMau(SQLiteDatabase db) {
-        // 1. Seed 3 tài khoản mẫu (mật khẩu băm SHA-256)
+
         chenNguoiDungMau(db, "admin", TienIch.bamMatKhauSHA256("admin123"),
                 "Quản Trị Viên Hệ Thống", "0901234567", "admin@hotelbooking.com", "QuanTri");
         chenNguoiDungMau(db, "staff", TienIch.bamMatKhauSHA256("123456"),
@@ -172,7 +167,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         chenNguoiDungMau(db, "customer", TienIch.bamMatKhauSHA256("123456"),
                 "Nguyễn Văn Khách", "0987654321", "customer@gmail.com", "KhachHang");
 
-        // 2. Seed 4 danh mục mẫu
         long maDMStandard = chenDanhMucMau(db, "Standard",
                 "Phòng tiêu chuẩn tiện nghi đầy đủ, phù hợp cho 1-2 khách lưu trú ngắn ngày.");
         long maDMDeluxe = chenDanhMucMau(db, "Deluxe",
@@ -182,7 +176,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         long maDMFamily = chenDanhMucMau(db, "Family Suite",
                 "Phòng gia đình 2 giường lớn rộng rãi, không gian sinh hoạt chung ấm cúng.");
 
-        // 3. Seed 8 phòng mẫu phân bổ các tầng (Tầng 1 -> Tầng 4) và loại phòng
         chenPhongMau(db, "101", (int) maDMStandard, 1, 450000, 2, "Trống",
                 "Phòng đơn tiêu chuẩn tầng 1, cửa sổ thoáng mát, Wifi tốc độ cao.");
         chenPhongMau(db, "102", (int) maDMStandard, 1, 500000, 2, "Trống",
@@ -200,7 +193,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         chenPhongMau(db, "402", (int) maDMFamily, 4, 1700000, 5, "Bảo trì",
                 "Phòng Grand Family Suite tầng 4 có khu bếp nhỏ và bàn ăn gia đình.");
 
-        // 4. Seed 4 dịch vụ mẫu theo đúng đặc tả
         chenDichVuMau(db, "Ăn sáng buffet", 50000, "Suất",
                 "Buffet sáng hơn 30 món Á - Âu tại nhà hàng tầng trệt từ 6:00 - 9:30.");
         chenDichVuMau(db, "Giặt ủi", 30000, "Kg",
@@ -210,13 +202,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         chenDichVuMau(db, "Nước ngọt minibar", 15000, "Lon",
                 "Nước giải khát ướp lạnh có sẵn trong tủ lạnh minibar tại phòng.");
 
-        // 5. Seed dữ liệu đơn đặt phòng mẫu trong tháng hiện tại để kiểm thử Thống kê & Lịch sử
         Calendar cal = Calendar.getInstance();
         int namHienTai = cal.get(Calendar.YEAR);
         int thangHienTai = cal.get(Calendar.MONTH) + 1;
         String tienToThang = String.format(Locale.getDefault(), "%04d-%02d", namHienTai, thangHienTai);
 
-        // Đơn 1: Đã trả phòng và đã thanh toán (để Khách hàng có thể thử Đánh giá phòng và Admin xem Thống kê)
         ContentValues don1 = new ContentValues();
         don1.put("MaND", 3); // customer
         don1.put("MaPhong", 1); // Phòng 101 (450.000/đêm)
